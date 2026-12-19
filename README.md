@@ -2,6 +2,8 @@
 
 Paper and verification scripts.
 
+Archived on Zenodo: [doi:10.5281/zenodo.25408765](https://doi.org/10.5281/zenodo.25408765) (all versions).
+
 S. Petkov (Hexagon 2612.01605) gave an injective, non-surjective endomorphism of the second Weyl
 algebra `A_2` whose four images are differential operators of order two, and stated that it arises
 from a cuspidal rational Legendrian curve. The paper in this repository works out a construction of

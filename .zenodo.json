@@ -1,0 +1,38 @@
+{
+  "title": "Non-surjective endomorphisms of the second Weyl algebra from rational Legendrian curves: quantization and existence",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Maeda, Akihiro"
+    }
+  ],
+  "description": "<p>Paper (8 pages), verification scripts and their output.</p><p>Petkov (Hexagon 2612.01605) gave an injective, non-surjective endomorphism of the second Weyl algebra A_2 whose four images have order two, and stated that it arises from a cuspidal rational Legendrian curve. We work out a construction of this kind with two integer parameters n and j. To a polynomial Legendrian immersion gamma of the affine line in a symplectic 4-space and a polynomial m we attach the family f_y(c) = omega(gamma(c), y) - m(c) and the variety of triples (y, c, x) with f_y(c) = 0 and x^n f_y'(c) = 1. (A) If this variety has Darboux coordinates (x, q, p, z) with c = x^j q + 1/x + R(x) in which y is polynomial, then y lifts to four elements of A_2 with the same constant commutators; the lift is explicit, with the scalar correction kappa_{n,j} x^(2j+2) A, kappa_{n,j} = (3n^2 + (n+1-j)(5n+1-j))/4. (B) For n >= 2 the resulting endomorphism is not surjective. (C) Such coordinates exist under an explicit condition on degrees; consequently there is an endomorphism of this kind for every j >= 0 and n >= 2j+3. Petkov's example has n = 4, j = 0 and the constant 153/4.</p><p>Not refereed by a human expert; written proofs only, not formalized. The commutation relations were checked by exact arithmetic for nine curves. Developed with the assistance of Claude (Anthropic).</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Dixmier conjecture",
+    "Weyl algebra",
+    "Legendrian curves",
+    "quantization",
+    "symplectic polynomial maps"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25404464",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25407214",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24897505",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "The paper is licensed under CC BY 4.0; the scripts under the MIT licence."
+}
