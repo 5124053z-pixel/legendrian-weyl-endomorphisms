@@ -1,0 +1,508 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Op}{\operatorname{Op}}
+
+\title[Endomorphisms of $A_2$ from Legendrian curves]{Non-surjective endomorphisms of the second
+Weyl algebra from rational Legendrian curves: quantization and existence}
+\author{Akihiro Maeda}
+\email{5124053z@g.hit-u.ac.jp}
+\date{19 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $K$ be a field of characteristic zero. Petkov \cite{Pe} gave an injective, non-surjective
+endomorphism of the second Weyl algebra $A_2(K)$ whose four images have order two, and stated
+that it arises from a cuspidal rational Legendrian curve. We work out a construction of this
+kind with two integer parameters $n$ and $j$. To a polynomial Legendrian immersion
+$\gamma\colon\mathbb A^1\to K^4$ and a polynomial $m$ we attach the family of polynomials
+$f_y(c)=\omega(\gamma(c),y)-m(c)$, $y\in K^4$, and the variety of triples $(y,c,x)$ with
+$f_y(c)=0$ and $x^nf_y'(c)=1$. We prove three statements. (A) If this variety has Darboux
+coordinates $(x,q,p,z)$ with $c=x^jq+1/x+R(x)$ in which $y$ is polynomial, then $y$ lifts to four
+elements of $A_2(K)$ with the same constant commutators; the lift is explicit: the part
+that is quadratic in the momenta, which is $A$ times the square of one linear form in $p,z$, is
+written in divergence form, the linear part is
+symmetrized, and the scalar $\kappa_{n,j}\,x^{2j+2}A$ with
+$\kappa_{n,j}=\frac14\bigl(3n^2+(n+1-j)(5n+1-j)\bigr)$ is added. (B) For $n\ge2$ the resulting
+endomorphism is not surjective. (C) Such coordinates exist whenever the functions
+$\omega(\gamma(c),y)$ have degrees $n+2$, $n-j$ and two degrees below $n-j$, and $m$ has degree
+$n+1$ (with a normalization of leading coefficients); the two lower degrees are then $d_0$ and
+$d_0+j+2$. Consequently there is an endomorphism of this kind for every $j\ge0$ and
+$n\ge2j+3$; the example of \cite{Pe} has $n=4$, $j=0$ and $\kappa_{4,0}=153/4$. For nine curves
+with $3\le n\le7$ the commutation relations were checked by exact computation. All proofs are
+written proofs; none is formalized.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+The Dixmier conjecture for the $n$-th Weyl algebra $A_n(K)$ says that every endomorphism is an
+automorphism. For $A_2$ counterexamples were given by Kiselev \cite{Ki}, by Petkov \cite{Pe},
+and, building on \cite{Ki}, in \cite{M1}. The endomorphism of \cite{Pe} is of a different kind
+from those of \cite{Ki,M1}: all four images are differential operators of order two. The paper
+\cite{Pe} gives the operators explicitly, verifies them in Lean, proves non-surjectivity by an
+involution that is conjugated by a gauge factor, and says that the family arises from
+contracted cuspidal rational Legendrian curves; it does not describe the construction.
+
+This note gives a construction of that kind, depending on two integers $n$ and $j$, and proves
+that it works for every $j\ge0$ and $n\ge2j+3$. The ideas that the source is a Legendrian curve and that non-surjectivity comes from a
+gauge-conjugated symmetry $x\mapsto-x$ are due to Petkov. What is added here is: the explicit
+description of the classical map by the roots of a family of polynomials (\S\ref{sec:frame});
+a quantization formula valid for all $(n,j)$, in which the scalar correction to the divergence
+form has the constant $\kappa_{n,j}$, with $\kappa_{n,0}=(2n+1)(4n+1)/4$
+(Theorem~\ref{thm:A}); non-surjectivity for all $n\ge2$ by the deck transformation of order $n$
+(Theorem~\ref{thm:B}); and an existence theorem that replaces the solution of a system of
+equations by a statement about one divisor at infinity (Theorem~\ref{thm:C}). We do not know
+whether Petkov has the same construction; we have not found it in his paper or in the
+repository accompanying it.
+
+\subsection*{Conventions}
+$K$ is a field of characteristic zero. $A_2=K\langle x,q,\partial_x,\partial_q\rangle$. On
+$\mathbb A^4$ with coordinates $(x,q,p,z)$ the Poisson bracket is
+$\{F,G\}=F_pG_x-F_xG_p+F_zG_q-F_qG_z$, so that $\{p,x\}=\{z,q\}=1$; the symbol of $\partial_x$ is
+$p$ and that of $\partial_q$ is $z$. For a symbol $F=\sum a_{rs}(x,q)p^rz^s$, $\Op(F)$ is the Weyl
+quantization: $\Op(a\,p^rz^s)=2^{-r-s}\sum_{k,l}\binom rk\binom sl\partial_x^k\partial_q^l\,a\,
+\partial_x^{r-k}\partial_q^{s-l}$. The letter $j$ denotes a fixed integer parameter from
+\S\ref{sec:frame} on; indices of components are written $i,i'$.
+
+\subsection*{Status}
+The proofs below were written in one day and have been read three times by independent readers
+that are themselves AI systems (the errors they found are corrected); no human expert has read
+them. The commutation relations of the
+examples of \S\ref{sec:examples} were checked by exact rational arithmetic; non-surjectivity was
+checked directly only for the example with $n=3$, $j=0$.
+
+\section{The frame map}\label{sec:frame}
+Let $\omega$ be a nondegenerate alternating form on $K^4$ and
+$\gamma\colon\mathbb A^1\to K^4$ a polynomial curve with
+\begin{equation}\label{eq:leg}
+  \omega(\gamma,\gamma')=0 .
+\end{equation}
+Then $\omega(\gamma,\gamma'')=0$. Put $\Lambda=\omega(\gamma',\gamma'')$ and assume
+$\Lambda\ne0$. We assume throughout that $\gamma$ is an immersion in the following sense:
+\begin{equation}\label{eq:C2}
+  \gamma(c)\wedge\gamma'(c)\ne0\quad\text{for all }c\in\overline K. \tag{C2}
+\end{equation}
+Let $m\in K[c]$. For $y\in K^4$ put $f_y(c)=\omega(\gamma(c),y)-m(c)$.
+
+By \eqref{eq:C2} the $2\times2$ minors of the matrix with rows $\gamma,\gamma'$ generate the unit
+ideal of $K[c]$, so the $K[c]$-linear map $K[c]^4\to K[c]^2$,
+$v\mapsto(\omega(\gamma,v),\omega(\gamma',v))$, is surjective. Choose $y_*,E\in K[c]^4$ with
+\[
+  \omega(\gamma,y_*)=m,\quad\omega(\gamma',y_*)=m',\qquad \omega(\gamma,E)=0,\quad\omega(\gamma',E)=1 .
+\]
+The kernel of that map has rank two and contains $\gamma$ and $\gamma'$; by \eqref{eq:C2} the
+submodule spanned by $\gamma,\gamma'$ is saturated, so it is the whole kernel. Hence every pair $(c,y)$ with $f_y(c)=0$ is uniquely
+\begin{equation}\label{eq:param}
+  y=y_*(c)+\tau E(c)+a\,\gamma'(c)+b\,\gamma(c),\qquad \tau=f_y'(c),
+\end{equation}
+and $M^\circ=\{(c,y):f_y(c)=0\}\cong\mathbb A^4$ with coordinates $(c,\tau,a,b)$. The projection
+$M^\circ\to\mathbb A^4_y$ is \'etale exactly where $\tau\ne0$.
+
+\begin{lemma}\label{lem:darboux}
+Put $\rho_0=\omega(y_*',\gamma')$, $\rho_1=\omega(E',\gamma')$, $\rho_2=\omega(y_*',E)$,
+$\rho_3=\omega(E',E)$, all in $K[c]$, and
+\[
+  \Pi=\tau b+(\rho_0+\tau\rho_1)a-\tfrac12\Lambda a^2+\rho_2\tau+\tfrac12\rho_3\tau^2 .
+\]
+Then the pull-back of $\omega$ to $M^\circ$ is $da\wedge d\tau+dc\wedge d\Pi$.
+\end{lemma}
+\begin{proof}
+With $Y=y_*'+\tau E'+a\gamma''+b\gamma'$ we have $dy=Y\,dc+E\,d\tau+\gamma'\,da+\gamma\,db$. The
+relations $\omega(E,\gamma')=-1$, $\omega(E,\gamma)=\omega(\gamma',\gamma)=0$ give the terms
+$-d\tau\wedge da$ and no terms $d\tau\wedge db$, $da\wedge db$. Differentiating
+$\omega(y_*,\gamma)=-m$, $\omega(E,\gamma)=0$ and $\omega(\gamma',E)=1$ gives
+$\omega(y_*',\gamma)=0$, $\omega(E',\gamma)=1$ and $\omega(\gamma'',E)=\rho_1$. Hence
+$\omega(Y,\gamma)=\tau$, $\omega(Y,\gamma')=\rho_0+\tau\rho_1-a\Lambda$ and
+$\omega(Y,E)=\rho_2+\tau\rho_3+a\rho_1+b$, and the pull-back is
+\[
+  da\wedge d\tau+dc\wedge\bigl(\tau\,db+(\rho_0+\tau\rho_1-a\Lambda)\,da+(\rho_2+\tau\rho_3+a\rho_1+b)\,d\tau\bigr)
+  =da\wedge d\tau+dc\wedge d\Pi .\qedhere
+\]
+\end{proof}
+
+Solving for $b$, the map \eqref{eq:param} reads, in the coordinates $(\tau,c,a,\Pi)$ on
+$\{\tau\ne0\}$,
+\begin{equation}\label{eq:Psi}
+  y=Y_0(\tau,c)+a\,Y_1(\tau,c)+\frac{\gamma}{\tau}\,\Pi+\frac{\Lambda\gamma}{2\tau}\,a^2,\qquad
+  Y_1=\gamma'-\Bigl(\frac{\rho_0}{\tau}+\rho_1\Bigr)\gamma ,
+\end{equation}
+with $Y_0=y_*+\tau E-(\rho_2+\tfrac12\rho_3\tau)\gamma\in K[\tau,c]^4$. It is polynomial in $c$,
+Laurent in $\tau$, linear in $\Pi$ and quadratic in $a$.
+
+Fix integers $n\ge1$, $j\ge0$ and a polynomial $R\in K[x]$ of degree less than $j$ ($R=0$ if
+$j=0$). Let $X^\circ$ be the cyclic cover $x^n=\tau^{-1}$ of $\{\tau\ne0\}\subset M^\circ$; thus
+$\mathcal O(X^\circ)=K[x^{\pm1},c,a,b]$, and $\Phi\colon X^\circ\to\mathbb A^4_y$ is \'etale. Put
+\begin{equation}\label{eq:ref}
+  q=x^{-j}\Bigl(c-\frac1x-R(x)\Bigr),\qquad z_0=-x^j\Pi,\qquad p_0=-n\,x^{-n-1}a-c_x\Pi ,
+\end{equation}
+where $c=x^jq+1/x+R(x)$ and $c_x=jx^{j-1}q-x^{-2}+R'(x)$. Since
+$a\,d\tau-\Pi\,dc=p_0\,dx+z_0\,dq$, Lemma~\ref{lem:darboux} gives
+$\Phi^*\omega=dp_0\wedge dx+dz_0\wedge dq$, and
+$\mathcal O(X^\circ)=K[x^{\pm1},q,p_0,z_0]$. In these coordinates
+\begin{equation}\label{eq:V}
+  a=-\frac{x^{n-j-1}}{n}\,(x^{j+2}p_0+w\,z_0),\qquad w=-x^2c_x=1-jx^{j+1}q-x^2R'(x)\in K[x,q].
+\end{equation}
+For a pair of momenta $(p,z)$ we write $V=x^{j+2}p+wz$, and
+$\mathcal V=x^{j+2}\partial_x+w\,\partial_q$; for $j=0$ these are $x^2p+z$ and
+$x^2\partial_x+\partial_q$.
+
+\begin{definition}\label{def:H}
+We say that $(\gamma,m,n,j,R)$ satisfies \emph{(H)} if there are $\eta_1,\eta_2\in K[x^{\pm1},q]$
+with $\partial_q\eta_1=\partial_x\eta_2$ such that, with $p=p_0+\eta_1$ and $z=z_0+\eta_2$, the
+four components of $y$ lie in $K[x,q,p,z]$.
+\end{definition}
+Under (H), $(x,q,p,z)$ are Darboux coordinates, $\Phi=(y_i)$ is a polynomial map of
+$\mathbb A^4$ with constant Poisson brackets, and by \eqref{eq:Psi} and \eqref{eq:V}
+\begin{equation}\label{eq:shape}
+  \Phi=A\,V^2+L^1p+L^2z+C,\qquad A=\frac{x^{3n-2-2j}\Lambda(c)\gamma(c)}{2n^2},
+\end{equation}
+with $A,L^1,L^2,C\in K[x,q]^4$.
+
+\section{Quantization}
+\begin{proposition}\label{prop:frameq}
+In the ring $\mathcal D$ of differential operators of $K[\tau^{\pm1},c]$ put
+\[
+  \widehat Y=\partial_\tau\frac{\Lambda\gamma}{2\tau}\partial_\tau
+  +\tfrac12\bigl(Y_1\partial_\tau+\partial_\tau Y_1\bigr)-\frac{\gamma}{\tau}\,\partial_c
+  -\frac{\gamma'}{2\tau}+Y_0+\frac{3\Lambda\gamma}{8\tau^3}\ \in\mathcal D^4 .
+\]
+Then $[\widehat Y_i,\widehat Y_{i'}]=\{y_i,y_{i'}\}$ for all $i,i'$, where the right side is the
+(constant) Poisson bracket of the coordinate functions of $K^4$ with respect to $\omega$.
+\end{proposition}
+\begin{proof}
+Use the canonical coordinates $(\tau,c;\xi_\tau,\xi_c)=(\tau,c;a,-\Pi)$; by
+Lemma~\ref{lem:darboux} they are Darboux coordinates and $y$ is given by \eqref{eq:Psi}. The
+Weyl quantization of $y$ in these coordinates is $\widehat Y-\Lambda\gamma/(8\tau^3)$, because
+$\Op(e\,\xi^2)=\partial e\,\partial+e''/4$ for a function $e$ and
+$\partial_\tau^2(\Lambda\gamma/(2\tau))/4=\Lambda\gamma/(4\tau^3)$. For symbols $F,G$ of degree at
+most two in $\xi$ the commutator of the Weyl quantizations has symbol
+$\{F,G\}+\frac1{24}P_3(F,G)$, where $P_3$ is the third power of the bidifferential operator
+$\partial_\xi\otimes\partial_u-\partial_u\otimes\partial_\xi$ ($u=(\tau,c)$); only
+\[
+  P_3(F,G)=-3\,F_{\xi_\lambda\xi_\mu u_\nu}G_{u_\lambda u_\mu\xi_\nu}
+           +3\,F_{\xi_\lambda u_\mu u_\nu}G_{u_\lambda\xi_\mu\xi_\nu}
+\]
+can be nonzero. For $y$ the only second derivative in $\xi$ is
+$y_{\xi_\tau\xi_\tau}=\Lambda\gamma/\tau$. The terms with $u_\nu=\tau$ are symmetric in
+$(i,i')$ (they are multiples of $\gamma_i\gamma_{i'}$) and cancel between the two sums. The terms
+with $u_\nu=c$ use $\partial_\tau^2\partial_{\xi_c}y=-2\gamma/\tau^3$ and give
+\[
+  P_3(y_i,y_{i'})=\frac{6\Lambda}{\tau^4}\,(\gamma_i'\gamma_{i'}-\gamma_i\gamma_{i'}') .
+\]
+For $\delta=e(\tau,c)\gamma(c)$ one finds
+$\{\delta_i,y_{i'}\}+\{y_i,\delta_{i'}\}=(e_\tau+e/\tau)(\gamma_i'\gamma_{i'}-\gamma_i\gamma_{i'}')$,
+while $P_3(\delta,y)=0$ and $\{\delta_i,\delta_{i'}\}=0$. With $e=\Lambda/(8\tau^3)$,
+$e_\tau+e/\tau=-\Lambda/(4\tau^4)$, which cancels $P_3/24$.
+\end{proof}
+
+For a closed $1$-form $\varphi=\varphi_1dx+\varphi_2dq$ with coefficients in $K[x^{\pm1},q]$
+let $T_\varphi$ be the automorphism of $A_2[x^{-1}]$ that fixes $x,q$ and sends
+$\partial_x\mapsto\partial_x+\varphi_1$, $\partial_q\mapsto\partial_q+\varphi_2$. The ring
+$\mathcal D$ is a subring of $A_2[x^{-1}]$ via $\tau=x^{-n}$, $c=x^jq+1/x+R(x)$,
+$\partial_c=x^{-j}\partial_q$, $\partial_\tau=-x^{n-j-1}\mathcal V/n$ (note $\mathcal V(c)=0$).
+
+\begin{theorem}[Quantization]\label{thm:A}
+Assume \textup{(H)} and write $\Phi$ as in \eqref{eq:shape}, with $A^{kl}$ the matrix
+$A\cdot(x^{j+2},w)^T(x^{j+2},w)$ and $L=(L^1,L^2)$. Then
+\[
+  \widehat\Phi:=\partial_kA^{kl}\partial_l+\bigl(L^k\partial_k+\tfrac12\partial_kL^k\bigr)+C
+  +\kappa_{n,j}\,x^{2j+2}A,\qquad \kappa_{n,j}=\frac{3n^2+(n+1-j)(5n+1-j)}{4},
+\]
+lies in $A_2^4$ and $[\widehat\Phi_i,\widehat\Phi_{i'}]=\{\Phi_i,\Phi_{i'}\}$. Hence
+$y_i\mapsto\widehat\Phi_i$ defines an injective endomorphism of $A_2$ after a linear change of
+the generators. Moreover $\widehat\Phi=T_\theta(\widehat Y)$ with
+$\theta=-\eta+\frac{n+1-j}{2}\frac{dx}{x}$. For $j=0$, $\kappa_{n,0}=(2n+1)(4n+1)/4$.
+\end{theorem}
+\begin{proof}
+All coefficients of $\widehat\Phi$ are polynomials, so $\widehat\Phi\in A_2^4$; injectivity
+follows from the simplicity of $A_2$. It remains to prove
+$\widehat\Phi=T_\theta(\widehat Y)$; the commutators then follow from
+Proposition~\ref{prop:frameq}.
+
+Let $J=\tau_xc_q=-nx^{j-n-1}$ be the Jacobian of $(x,q)\mapsto(\tau,c)$ and
+$\ell=\frac12d\log J=-\frac{n+1-j}{2}\frac{dx}x$, so that $\theta=-\eta-\ell$. Let
+$F_0(x,q,p_0,z_0)=A^{kl}p_{0,k}p_{0,l}+L_0^kp_{0,k}+C_0$ be $y$ written in the coordinates
+\eqref{eq:ref}; thus $\Phi(x,q,p,z)=F_0(x,q,p-\eta_1,z-\eta_2)$. By the proof of
+Proposition~\ref{prop:frameq}, $\widehat Y-3\Lambda\gamma/(8\tau^3)$ has the form
+$\partial_{u_\mu}a^{\mu\nu}\partial_{u_\nu}+(b^\mu\partial_{u_\mu}+\frac12\partial_{u_\mu}b^\mu)+c_0$
+with $u=(\tau,c)$. In the coordinates $(x,q)$ one has
+$\partial_{u_\mu}a^{\mu\nu}\partial_{u_\nu}=J^{-1}\partial_kJA^{kl}\partial_l$ and
+$b^\mu\partial_{u_\mu}+\frac12\partial_{u_\mu}b^\mu
+=L_0^k\partial_k+\frac12J^{-1}\partial_k(JL_0^k)$. The automorphism $T_{-\ell}$ (formally,
+conjugation $M\mapsto J^{1/2}MJ^{-1/2}$) turns these into
+\[
+  (\partial_k+\ell_k)A^{kl}(\partial_l-\ell_l)
+  =\partial_kA^{kl}\partial_l-\partial_k(A^{kl}\ell_l)-A^{kl}\ell_k\ell_l,
+  \qquad L_0^k\partial_k+\tfrac12\partial_kL_0^k .
+\]
+Since $\Op(A^{kl}p_kp_l)=\partial_kA^{kl}\partial_l+\frac14\partial_k\partial_lA^{kl}$, this shows
+\[
+  T_{-\ell}(\widehat Y)=\Op(F_0)-\tfrac14\partial_k\partial_lA^{kl}+S,\qquad
+  S=\frac{3\Lambda\gamma}{8\tau^3}-\partial_k(A^{kl}\ell_l)-A^{kl}\ell_k\ell_l .
+\]
+For symbols of degree at most two in the momenta, twists commute with Weyl quantization:
+$T_{-\eta}\Op(F_0)=\Op(F_0(x,q,p-\eta_1,z-\eta_2))=\Op(\Phi)$. Hence
+$T_\theta(\widehat Y)=\Op(\Phi)-\frac14\partial_k\partial_lA^{kl}+S
+=\partial_kA^{kl}\partial_l+(L^k\partial_k+\frac12\partial_kL^k)+C+S$, and it remains to compute
+the scalar $S$.
+Its first term is $\frac{3n^2}{4}x^{2j+2}A$. Write $A=x^{3n-2-2j}h(c)$ and
+$\mu=\frac{n+1-j}2$, so that $A^{kl}\ell_l=-\mu\,x^{j+1}A\cdot(x^{j+2},w)^k$. Then
+\[
+  \partial_x(x^{3n+1}h)+\partial_q(x^{3n-1-j}w\,h)=(3n+1-j)\,x^{3n}h ,
+\]
+because $\partial_qw=-jx^{j+1}$ and the terms with $h'$ cancel:
+$x^{3n+1}c_x+x^{3n-1-j}w\,c_q=x^{3n-1}(x^2c_x+w)=0$. So
+$-\partial_k(A^{kl}\ell_l)=\mu(3n+1-j)\,x^{2j+2}A$, and
+$-A^{kl}\ell_k\ell_l=-\mu^2x^{2j+2}A$. The sum is
+$\frac14\bigl(3n^2+2(n+1-j)(3n+1-j)-(n+1-j)^2\bigr)x^{2j+2}A=\kappa_{n,j}\,x^{2j+2}A$.
+\end{proof}
+
+\begin{theorem}[Non-surjectivity]\label{thm:B}
+Assume \textup{(H)} and $n\ge2$. Then $x$ is not in the subalgebra generated by
+$\widehat\Phi_0,\dots,\widehat\Phi_3$.
+\end{theorem}
+\begin{proof}
+We may enlarge $K$ and assume that it contains a primitive $n$-th root of unity $\zeta$. The
+automorphism $\sigma_0\colon x\mapsto\zeta x$,
+$q\mapsto(\zeta x)^{-j}\bigl(c-\zeta^{-1}x^{-1}-R(\zeta x)\bigr)$ of
+$K[x^{\pm1},q]$ fixes $\tau$ and $c$; it extends to an automorphism of $A_2[x^{-1}]$, the ring of
+differential operators of $K[x^{\pm1},q]$, and this extension fixes $\partial_\tau$ and
+$\partial_c$ (a derivation of $K[x^{\pm1},q]$ is determined by its values on $\tau$ and $c$,
+because $K[x^{\pm1},q]$ is \'etale over $K[\tau^{\pm1},c]$), hence every element of $\mathcal D$. Put
+$\sigma=T_\theta\circ\sigma_0\circ T_\theta^{-1}$. By Theorem~\ref{thm:A},
+$\sigma(\widehat\Phi)=T_\theta\sigma_0(\widehat Y)=\widehat\Phi$, so the image of the
+endomorphism is contained in the fixed ring of $\sigma$, while $\sigma(x)=\zeta x\ne x$.
+\end{proof}
+
+\section{Existence}
+Choose linear coordinates $y_0,\dots,y_3$ on $K^4$ and write
+$\omega(\gamma(c),y)=\sum_iy_iv_i(c)$, $v_i\in K[c]$, and $\pi_{ii'}=\{y_i,y_{i'}\}$. (From here on
+$y_0,\dots,y_3$ are these coordinates, and $n$ is tied to the curve by \eqref{eq:C1}.) Condition
+\eqref{eq:leg} reads $\sum_{i<i'}\pi_{ii'}W(v_i,v_{i'})=0$ with $W(u,v)=uv'-u'v$.
+\begin{equation}\label{eq:C1}
+  \begin{gathered}
+  n\ge3,\ j\ge0;\quad v_3,\ v_2,\ m\ \text{monic of degrees } n+2,\ n-j,\ n+1;\\
+  0\le d_0=\deg v_0<d_1=\deg v_1<n-j,\qquad \Lambda\ne0 .
+  \end{gathered}\tag{C1}
+\end{equation}
+
+\begin{lemma}\label{lem:type}
+Under \eqref{eq:leg} and \eqref{eq:C1}: $\pi_{23}=\pi_{13}=0$, $\pi_{03}\pi_{12}\ne0$ and
+$d_1=d_0+j+2$. In particular $n\ge2j+3$.
+\end{lemma}
+\begin{proof}
+$W(v_2,v_3)$ has degree $2n+1-j$ with leading coefficient $j+2$, and the other Wronskians have
+smaller degree; so $\pi_{23}=0$. Among the rest, $W(v_1,v_3)$ has degree $d_1+n+1$ with leading
+coefficient $n+2-d_1\ne0$, larger than all others; so $\pi_{13}=0$. Nondegeneracy now means
+$\pi_{03}\pi_{12}\ne0$. The degrees of $W(v_0,v_3)$ and $W(v_1,v_2)$ are $d_0+n+1$ and
+$d_1+n-j-1$, with nonzero leading coefficients, and the remaining two are smaller than the
+first; so $d_0+n+1=d_1+n-j-1$. Finally $d_0+j+2=d_1\le n-j-1$.
+\end{proof}
+
+Thus the degrees are $(d_0,\ d_0+j+2,\ n-j,\ n+2)$ with $0\le d_0\le n-2j-3$. For $n=3$ the only
+possibility is $(0,2,3,5)$; for $n=4$: $(0,2,4,6)$ and $(1,3,4,6)$; for $n=5$: three with $j=0$
+and $(0,3,4,7)$ with $j=1$.
+
+\begin{theorem}[Existence]\label{thm:C}
+If $(\gamma,m)$ satisfies \eqref{eq:leg}, \eqref{eq:C2} and \eqref{eq:C1}, then there is
+$R\in K[x]$ of degree less than $j$, depending only on $v_3$ and $m$, such that
+$(\gamma,m,n,j,R)$ satisfies \textup{(H)}. Moreover, the divisor $\{x=0\}$ of the source $\mathbb A^4$ is mapped by
+$\Phi$ isomorphically onto the hyperplane $\{y_3=0\}$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: a divisor at infinity.} Put $N=n+2$, $s=1/c$ and
+$g_y(s)=s^Nf_y(1/s)=y_3\tilde v_3+y_2s^{j+2}\tilde v_2+y_1s^{N-d_1}\tilde v_1+y_0s^{N-d_0}\tilde v_0-s\tilde m$,
+where $\tilde v_i(s)=s^{\deg v_i}v_i(1/s)$, $\tilde m(s)=s^{n+1}m(1/s)$, and
+$\tilde v_3(0)=\tilde v_2(0)=\tilde m(0)=1$, $N-d_1\ge j+3$. Let
+$\overline M=\{(s,y):g_y(s)=0\}$. Near $s=0$ the equation can be solved for $y_3$, so
+$\overline M$ is smooth there with coordinates $(s,y_0,y_1,y_2)$, $y_3=s+O(s^2)$; the divisor
+$\{s=0\}$ is $\{y_3=0\}=:H$, and $\overline M\to\mathbb A^4_y$ is \'etale along it. At a root,
+$\tau=f_y'(c)=-s^{2-N}g_y'(s)=s^{-n}u$ with $u=-g_y'(s)$. Substituting $y_3$ one finds
+\[
+  u\equiv u_0(s)-(j+2)\,y_2\,s^{j+1}\pmod{s^{j+2}},\qquad
+  u_0=\tilde m+s\tilde m'-s\tilde m\,\tilde v_3'/\tilde v_3\in K[[s]],\quad u_0(0)=1,
+\]
+so $u$ is a unit near $s=0$. In terms of $t=s/x$ the cover $x^n=\tau^{-1}$ is $t^n=u$, which is
+\'etale near $s=0$ and splits into $n$ sheets over $\{s=0\}$. Let $D$ be the sheet
+$\{s=0,\ t=1\}$ and $X=X^\circ\cup D$; it is an open subset of the normalization, in the
+function field of $X^\circ$, of the closure of $M^\circ$ in $\mathbb P^1\times\mathbb A^4$. Thus
+$X$ is smooth, $\Phi\colon X\to\mathbb A^4$ is \'etale, $D\cong H$ via $\Phi$ with coordinates
+$(y_0,y_1,y_2)$, and $x=s/t$ is a local equation of $D$ with $y_3=x+O(x^2)$.
+
+Let $t_0=u_0^{1/n}\in K[[s]]$ with $t_0(0)=1$. Along $D$ we have
+$t\equiv t_0(s)\bigl(1-\frac{j+2}n\,y_2s^{j+1}\bigr)$ modulo $s^{j+2}$, hence
+\[
+  c-\frac1x=\frac{1-t}{s}\equiv\frac{1-t_0(s)}{s}+\frac{j+2}{n}\,y_2\,s^{j}\pmod{s^{j+1}} .
+\]
+Moreover $s=xt\equiv x\,t_0(s)$ modulo $x^{j+2}$, so $s\equiv\varsigma(x)$ modulo $x^{j+2}$ for a
+power series $\varsigma\in xK[[x]]$ with constant coefficients, and
+$(1-t_0(s))/s\equiv R(x)+\varkappa\,x^j$ modulo $x^{j+1}$ for a unique polynomial $R$ of degree
+less than $j$ and a constant $\varkappa$, both determined by $u_0$. With this $R$ the function
+$q=x^{-j}(c-1/x-R(x))$ of \eqref{eq:ref} is regular along $D$ and
+\begin{equation}\label{eq:qD}
+  q|_D=\tfrac{j+2}{n}\,y_2+\varkappa .
+\end{equation}
+For
+$j=0$: $R=0$ and $\varkappa=(\tilde v_3'(0)-2\tilde m'(0))/n$.
+
+\emph{Step 2: the Hamiltonian vector fields on $D$.} The form $\Phi^*\omega$ is regular and
+nondegenerate on $X$. Let $\partial_1=\{\,\cdot\,,x\}$ and $\partial_2=\{\,\cdot\,,q\}$; on
+$X^\circ$ they are $\partial/\partial p_0$ and $\partial/\partial z_0$, and their common kernel
+in $\mathcal O(X^\circ)$ is $K[x^{\pm1},q]$. They are regular vector fields on $X$ that
+annihilate $x$, hence tangent to $D$. On $D$ we have $dx=dy_3$ and, by \eqref{eq:qD},
+$dq=\frac{j+2}n dy_2+q_1\,dy_3$ for a function $q_1$. By Lemma~\ref{lem:type},
+\[
+  \partial_1|_D=\pi_{03}\,\partial_{y_0},\qquad
+  \partial_2|_D=\tfrac{j+2}n\pi_{12}\,\partial_{y_1}+h_D\,\partial_{y_0}
+\]
+for a function $h_D$ on $D$ (up to the signs fixed by the convention for $\pi_{ii'}$). Their common kernel in $\mathcal O(D)=K[y_0,y_1,y_2]$ is
+$K[y_2]=K[q|_D]$.
+
+\emph{Step 3: removing the poles.} As $X$ is normal, $\mathcal O(X)$ consists of the elements of
+$\mathcal O(X^\circ)$ without pole along $D$. Suppose $p_0$ has a pole of order $k\ge1$ along
+$D$. Then $G=x^kp_0\in\mathcal O(X)$, $G|_D\ne0$, $\partial_1G=x^k$ and $\partial_2G=0$; so
+$G|_D$ is killed by $\partial_1|_D$ and $\partial_2|_D$ and $G|_D=g_0(q|_D)$ with $g_0\in K[T]$.
+The function $p_0-x^{-k}g_0(q)\in\mathcal O(X^\circ)$ has a pole of order less than $k$ and the
+same derivatives $\partial_1=1$, $\partial_2=0$. By induction there is $\eta_1\in K[x^{\pm1},q]$
+with $p:=p_0+\eta_1\in\mathcal O(X)$; in the same way there is $\eta_2$ with
+$z:=z_0+\eta_2\in\mathcal O(X)$. The function $\{p,z\}=\partial_x\eta_2-\partial_q\eta_1$ lies in
+$K[x^{\pm1},q]\cap\mathcal O(X)$. An element $x^{-k}G(x,q)$ with $G\in K[x,q]$, $x\nmid G$ and
+$k>0$ has a pole along $D$, because $G(0,q|_D)\ne0$; so $\{p,z\}\in K[x,q]$, and changing $\eta_1$
+by a polynomial we get $\{p,z\}=0$.
+
+\emph{Step 4: $\mathcal O(X)=K[x,q,p,z]$.} From $\partial_1p=1$, $\partial_2p=0$,
+$\partial_1z=0$, $\partial_2z=1$ and Step 2, $z|_D=\frac{n}{(j+2)\pi_{12}}y_1+\psi_1(y_2)$ and
+$p|_D=\pi_{03}^{-1}y_0+\psi_0(y_1,y_2)$. With \eqref{eq:qD}, $(q,z,p)|_D$ is a triangular
+coordinate system of $D$. If $g\in\mathcal O(X)\subset K[x^{\pm1}][q,p,z]$ is written
+$g=x^{-k}G$ with $G\in K[x,q,p,z]$, $x\nmid G$, and $k>0$, then
+$G(0,q|_D,p|_D,z|_D)=0$, a contradiction. Hence $y_i\in\mathcal O(X)=K[x,q,p,z]$, which is
+\textup{(H)}; and $D=\{x=0\}$. The restriction of $\Phi$ to $\{x=0\}$ is the isomorphism
+$D\to H$ of Step 1, written in the coordinates $(q,p,z)|_D$.
+\end{proof}
+
+\begin{corollary}\label{cor:family}
+For every $j\ge0$ and $n\ge2j+3$ there is an injective, non-surjective endomorphism of
+$A_2(\mathbb Q)$ of the form of Theorem~\ref{thm:A}; all four images of the generators have order
+two.
+\end{corollary}
+\begin{proof}
+Take $v_0=1$, $v_1=c^{j+2}$, $v_2=c^{n-j}+c$,
+$v_3=c^{n+2}-\frac{(j+1)(n+2)}{(j+3)(n-2j-2)}c^{j+3}$ and $m=c^{n+1}$. Then
+$W(v_1,v_2)=(n-2j-2)c^{n+1}-(j+1)c^{j+2}$ and $v_3'=\frac{n+2}{n-2j-2}W(v_1,v_2)$, so
+\eqref{eq:leg} holds with $\pi_{03}=1$, $\pi_{12}=-\frac{n+2}{n-2j-2}$ and the other
+$\pi_{ii'}=0$. Condition \eqref{eq:C2} says that the vectors $(v_i(c))_i$ and $(v_i'(c))_i$ are
+linearly independent for every $c$; since $v_0=1$ and $v_0'=0$, this holds if $v_1',v_2',v_3'$
+have no common zero, and $v_1'=(j+2)c^{j+1}$, $v_2'=(n-j)c^{n-j-1}+1$ have none. Further
+$\Lambda=\pi_{12}W(v_1',v_2')$ is a nonzero multiple of
+$c^{j}\bigl((n-j)(n-2j-2)c^{n-j-1}-(j+1)\bigr)$, and \eqref{eq:C1} holds. Apply Theorems
+\ref{thm:C}, \ref{thm:A} and \ref{thm:B}. The $v_i$ are linearly independent, so every nonzero
+linear combination of the $\widehat\Phi_i$ has a nonzero term $\partial_kA^{kl}\partial_l$ and
+has order two.
+\end{proof}
+
+\begin{remark}
+Theorems \ref{thm:A} and \ref{thm:B} need only \textup{(H)}; by Lemma~\ref{lem:type} the
+existence theorem needs $n\ge2j+3$, in particular $n\ge3$. In the family of the corollary $R=0$,
+because $u_0\equiv1$ modulo $s^{n-j-1}$ and $n-j-1\ge j+2$. For $j\ge2$ a general curve has
+$R\ne0$; this case is covered by the proof of Theorem~\ref{thm:C} but by none of the examples
+below (the example with $j=2$ in the table is a member of this family, so it has $R=0$). We do not claim that every endomorphism
+of $A_2$ with images of order two is of this form.
+\end{remark}
+
+\section{Examples and checks}\label{sec:examples}
+For the following curves a solution of (H) was computed (a linear system for $C$,
+followed by one integration; $m$ is monic of degree $n+1$; for $j=0$ its lower
+coefficients are free parameters in the computed solution spaces, and for $j\ge1$ the choice $R=0$
+forces the coefficients of $c^n,\dots,c^{n-j+1}$ to vanish, in accordance with Theorem~\ref{thm:C}), the operators $\widehat\Phi$ of Theorem~\ref{thm:A} were formed, and
+the six commutators were computed with exact rational arithmetic; all are scalars and the matrix
+of commutators is nondegenerate.
+\begin{center}
+\begin{tabular}{cclc}
+$n$ & $j$ & $v_0,v_1,v_2$ ($v_3$ determined by \eqref{eq:leg}) & $\kappa_{n,j}$\\\hline
+$3$ & $0$ & $1,\ c^2,\ c^3+c$ & $91/4$\\
+$4$ & $0$ & $1,\ c^2,\ c^4+c$ & $153/4$\\
+$4$ & $0$ & $c,\ c^3+1,\ c^4+1$ & $153/4$\\
+$5$ & $0$ & $1,\ c^2,\ c^5+c$ & $231/4$\\
+$5$ & $0$ & $c,\ c^3+1,\ c^5+1$ & $231/4$\\
+$6$ & $0$ & $1,\ c^2,\ c^6+c$ & $325/4$\\
+$5$ & $1$ & $1,\ c^3+c,\ c^4+c^2$ & $50$\\
+$5$ & $1$ & $1,\ c^3,\ c^4+c$ & $50$\\
+$7$ & $2$ & $1,\ c^4,\ c^5+c$ & $351/4$
+\end{tabular}
+\end{center}
+In all these examples $R=0$. For $n=3$ the automorphism $\sigma$ of Theorem~\ref{thm:B} was also constructed explicitly and
+checked to fix the four operators. The example of \cite{Pe} has $n=4$, $j=0$ and degrees
+$(1,3,4,6)$, as the third line; its classical part agrees with \eqref{eq:Psi} for a curve
+$\gamma$ of degree $6$ (we checked this on the data published with \cite{Pe}), and the scalar
+term of \cite{Pe} has the constant $153/4=\kappa_{4,0}$.
+
+Two kinds of systems were found unsolvable in the range of degrees that was tried: those of
+monomial curves, which are not immersed at $c=0$, and that of the curve $1,\ c^3+c,\ c^4+c^2$ (seventh
+line) with the coordinate $c=q+1/x$ in place of $c=xq+1/x$. A bounded search that finds no
+solution does not prove that there is none. Scripts that reproduce the table, and their output, are at
+\url{https://github.com/5124053z-pixel/legendrian-weyl-endomorphisms}.
+
+\begin{remark}
+We have not examined whether the endomorphisms obtained for different $n$, or for different
+curves with the same $n$, are related by automorphisms of $A_2$, nor how they are related to
+the example of \cite{Pe} beyond the statements above.
+\end{remark}
+
+\begin{remark}[Relation to tangent sweeps and to the endomorphisms of \cite{Ki,M1}]
+The description of the source by a root of a polynomial and the derivative at the root is the
+mechanism of the counterexamples to the Jacobian conjecture in dimension three and higher. In
+Gallagher's family \cite{Ga} the fibre is the set of roots of
+$f_{P,Q}(w)=R(w)-wP+cQ$ and the remaining coordinate is $\gamma=-f_{P,Q}'(w)/c$; Speyer
+\cite{Sp} explained the underlying plane map $(w,\gamma)\mapsto(p(w)+\gamma,\ q(w)+\gamma w)$,
+whose Jacobian determinant is $-\gamma$, as the sweep of the tangent lines of a plane curve; and
+Gao \cite{Gao} developed this picture (the tangency polynomial $W$ with $W'=\gamma$, its
+discriminant as the envelope) and extended it to higher dimensions. In these constructions the
+ramification is removed from the affine source by a monomial twist with $C=\gamma x$. The map \eqref{eq:param} is
+the analogous sweep for a Legendrian curve in a symplectic $4$-space, by the tangent lines
+together with a transversal direction, and $x^n\tau=1$ plays the role of the twist. The
+endomorphisms of \cite{Ki,M1} go back, through the Poisson map of Long \cite{Lo}, to the sweep of
+a plane curve: in the notation of \cite{M2}, which differs from the present one, the classical
+skeleton of \cite{M1} is a pair $p=s+c(w)$, $q=z+r(w,p)$ with $\{p,q\}=z$, and for
+$F_{P,Q}(W)=g(P-c(W))-WQ+W\,r(W,P)$ one has $F_{p,q}(w)=0$ and $F_{p,q}'(w)=-z$. So in both
+kinds of examples the source is described by a root and the derivative at the root: here the
+derivative is $x^{-n}$ with $n\ge3$ and the family is linear in the target coordinates; there
+the derivative is $-z$, a coordinate of the plane, and the family is not linear in $(P,Q)$. We do not have
+a common theorem.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{Ga} A.~Gallagher, \emph{An infinite family of counterexamples to the Jacobian Conjecture
+in dimension three: every generic fiber degree $n\ge3$ occurs}, preprint, 20 July 2026,
+\href{https://doi.org/10.5281/zenodo.21479195}{doi:10.5281/zenodo.21479195}.
+\bibitem{Gao} S.~Gao, \emph{Counterexamples to the Jacobian conjecture in dimensions greater than
+two}, preprint, \href{https://arxiv.org/abs/2608.00222}{arXiv:2608.00222}.
+\bibitem{Sp} D.~E.~Speyer, \emph{The geometry and structure of Gallagher's counterexamples to the
+Jacobian conjecture}, note, 23 July 2026,
+\url{https://sbseminar.wordpress.com/wp-content/uploads/2026/07/jacobiantangentsweep.pdf}.
+\bibitem{Ki} D.~Kiselev, \emph{A proper self-embedding of the second Weyl algebra}, preprint,
+6 December 2026, \href{https://doi.org/10.5281/zenodo.24897505}{doi:10.5281/zenodo.24897505}.
+\bibitem{Lo} C.~D.~Long, \emph{An explicit counterexample to the rank-two Poisson conjecture},
+preprint, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777}.
+\bibitem{M1} A.~Maeda, \emph{Counterexamples to the Dixmier conjecture for the second Weyl
+algebra of arbitrarily large index}, preprint, 19 December 2026, Hexagon 2612.04191,
+\href{https://doi.org/10.5281/zenodo.25404464}{doi:10.5281/zenodo.25404464}.
+\bibitem{M2} A.~Maeda, \emph{Polynomial maps of the plane whose Jacobian determinant is a
+coordinate function}, preprint, version 2, 19 December 2026,
+\href{https://doi.org/10.5281/zenodo.25407214}{doi:10.5281/zenodo.25407214}.
+\bibitem{Pe} S.~Petkov, \emph{Minimal quadratic-momentum counterexamples to the two-dimensional
+Dixmier conjecture, four-variable Jacobian conjecture, and Poisson conjecture with full Lean~4
+kernel verification}, preprint, December 2026, Hexagon 2612.01605v1.
+\end{thebibliography}
+\end{document}
