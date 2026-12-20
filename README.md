@@ -23,13 +23,20 @@ and `x^n f_y'(c) = 1`.
 - **Theorem C (existence).** Such coordinates exist whenever the functions `ω(γ(c), y)` have
   degrees `n+2`, `n−j` and two degrees below `n−j`, and `m` has degree `n+1`. Consequently there is
   an endomorphism of this kind for every `j ≥ 0` and `n ≥ 2j+3`.
+- **Proposition 4.3 (the cusp is necessary; added in version 1.1).** If the two highest degrees
+  differ by one, i.e. the curve has no cusp at infinity, no Darboux coordinates of this kind exist.
+  So for curves with `deg v_0 < deg v_1 < deg v_2 < deg v_3 = n+2` and `m` monic of degree `n+1`,
+  such coordinates exist if and only if the point at infinity is a cusp. Its proof has been read
+  once by an independent AI reader.
 
 ## Status
 
 - The proofs are written proofs. Nothing is formalized. The text was read three times by
   independent AI readers (their corrections are incorporated); no human expert has read it.
 - The ideas that the source is a Legendrian curve and that non-surjectivity comes from a
-  gauge-conjugated symmetry are Petkov's. We do not know whether Petkov has the same construction;
+  gauge-conjugated symmetry are Petkov's. The form of the quantization for his example (divergence form,
+  symmetrization, the scalar with constant `153/4`) is in Petkov's paper, equations (7)–(12); new
+  here are the general `κ_{n,j}` and its derivation from the frame map. We do not know whether Petkov has the same construction;
   we did not find it in his paper or in the repository accompanying it.
 - The description of the source by a root of a polynomial and the derivative at the root is the
   mechanism of the counterexamples to the Jacobian conjecture in dimension three (A. Gallagher,

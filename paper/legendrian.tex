@@ -17,7 +17,7 @@
 Weyl algebra from rational Legendrian curves: quantization and existence}
 \author{Akihiro Maeda}
 \email{5124053z@g.hit-u.ac.jp}
-\date{19 December 2026}
+\date{19 December 2026; revised 21 December 2026 (version 1.1)}
 
 \begin{document}
 
@@ -39,7 +39,10 @@ endomorphism is not surjective. (C) Such coordinates exist whenever the function
 $\omega(\gamma(c),y)$ have degrees $n+2$, $n-j$ and two degrees below $n-j$, and $m$ has degree
 $n+1$ (with a normalization of leading coefficients); the two lower degrees are then $d_0$ and
 $d_0+j+2$. Consequently there is an endomorphism of this kind for every $j\ge0$ and
-$n\ge2j+3$; the example of \cite{Pe} has $n=4$, $j=0$ and $\kappa_{4,0}=153/4$. For nine curves
+$n\ge2j+3$; the example of \cite{Pe} has $n=4$, $j=0$ and $\kappa_{4,0}=153/4$, and for it the
+form of the quantization, including this constant, is given in \cite{Pe}. Conversely, if the
+two highest degrees differ by one, so that the curve has no cusp at infinity, there are no Darboux
+coordinates of this kind (a converse within the construction). For nine curves
 with $3\le n\le7$ the commutation relations were checked by exact computation. All proofs are
 written proofs; none is formalized.
 \end{abstract}
@@ -57,13 +60,19 @@ contracted cuspidal rational Legendrian curves; it does not describe the constru
 
 This note gives a construction of that kind, depending on two integers $n$ and $j$, and proves
 that it works for every $j\ge0$ and $n\ge2j+3$. The ideas that the source is a Legendrian curve and that non-surjectivity comes from a
-gauge-conjugated symmetry $x\mapsto-x$ are due to Petkov. What is added here is: the explicit
+gauge-conjugated symmetry $x\mapsto-x$ are due to Petkov. So is the form of the quantization for
+his example \cite[(7)--(12)]{Pe}: the part quadratic in the momenta is $q_0$ times the square of
+$x^2p+z$ and is written in divergence form, the linear part is symmetrized, and the scalar
+$\frac{153}{4}x^2q_0$ is added. What is added here is: the explicit
 description of the classical map by the roots of a family of polynomials (\S\ref{sec:frame});
-a quantization formula valid for all $(n,j)$, in which the scalar correction to the divergence
-form has the constant $\kappa_{n,j}$, with $\kappa_{n,0}=(2n+1)(4n+1)/4$
-(Theorem~\ref{thm:A}); non-surjectivity for all $n\ge2$ by the deck transformation of order $n$
-(Theorem~\ref{thm:B}); and an existence theorem that replaces the solution of a system of
-equations by a statement about one divisor at infinity (Theorem~\ref{thm:C}). We do not know
+the quantization formula for all $(n,j)$, with the constant $\kappa_{n,j}$ of the scalar
+correction ($\kappa_{n,0}=(2n+1)(4n+1)/4$, and $\kappa_{4,0}=153/4$ is Petkov's constant), and its
+derivation from the frame map, which explains the formula (Theorem~\ref{thm:A});
+non-surjectivity for all $n\ge2$ by the deck transformation of order $n$, of which Petkov's
+involution is the square when $n=4$ (Theorem~\ref{thm:B}); an existence theorem that replaces
+the solution of a system of equations by a statement about one divisor at infinity
+(Theorem~\ref{thm:C}); and the converse statement that without a cusp at infinity there are no
+such coordinates (Proposition~\ref{prop:cusp}), which is why the curve must be cuspidal in this construction. We do not know
 whether Petkov has the same construction; we have not found it in his paper or in the
 repository accompanying it.
 
@@ -81,7 +90,10 @@ The proofs below were written in one day and have been read three times by indep
 that are themselves AI systems (the errors they found are corrected); no human expert has read
 them. The commutation relations of the
 examples of \S\ref{sec:examples} were checked by exact rational arithmetic; non-surjectivity was
-checked directly only for the example with $n=3$, $j=0$.
+checked directly only for the example with $n=3$, $j=0$. Proposition~\ref{prop:cusp} was added
+in version 1.1; its argument has been read once by an independent reader of the same kind (in a version
+with $N=n+2$; the general $N$ changes only notation), and its key residue formula was checked by
+exact computation on random examples.
 
 \section{The frame map}\label{sec:frame}
 Let $\omega$ be a nondegenerate alternating form on $K^4$ and
@@ -285,11 +297,13 @@ $\sigma=T_\theta\circ\sigma_0\circ T_\theta^{-1}$. By Theorem~\ref{thm:A},
 $\sigma(\widehat\Phi)=T_\theta\sigma_0(\widehat Y)=\widehat\Phi$, so the image of the
 endomorphism is contained in the fixed ring of $\sigma$, while $\sigma(x)=\zeta x\ne x$.
 \end{proof}
+For even $n$ and $j=0$, the same formula with $\zeta=-1$ gives $x\mapsto-x$, $q\mapsto q+2/x$, the
+involution used in \cite{Pe}; for $n=4$ it is the square of the $\sigma_0$ with $\zeta$ primitive.
 
 \section{Existence}
 Choose linear coordinates $y_0,\dots,y_3$ on $K^4$ and write
 $\omega(\gamma(c),y)=\sum_iy_iv_i(c)$, $v_i\in K[c]$, and $\pi_{ii'}=\{y_i,y_{i'}\}$. (From here on
-$y_0,\dots,y_3$ are these coordinates, and $n$ is tied to the curve by \eqref{eq:C1}.) Condition
+$y_0,\dots,y_3$ are these coordinates, and, except in Proposition~\ref{prop:cusp}, $n$ is tied to the curve by \eqref{eq:C1}.) Condition
 \eqref{eq:leg} reads $\sum_{i<i'}\pi_{ii'}W(v_i,v_{i'})=0$ with $W(u,v)=uv'-u'v$.
 \begin{equation}\label{eq:C1}
   \begin{gathered}
@@ -392,6 +406,50 @@ $G(0,q|_D,p|_D,z|_D)=0$, a contradiction. Hence $y_i\in\mathcal O(X)=K[x,q,p,z]$
 $D\to H$ of Step 1, written in the coordinates $(q,p,z)|_D$.
 \end{proof}
 
+\begin{proposition}[The cusp is necessary]\label{prop:cusp}
+Let $\gamma$, $m$ be as in \S\ref{sec:frame} and choose coordinates with $N=\deg v_3\ge2$,
+$\deg v_2=N-1$, $\deg v_0,\deg v_1\le N-2$ and $\deg m\le N-1$. Let $n\ge1$ and let $X^\circ$ be
+the cover $x^n=\tau^{-1}$ of $\{\tau\ne0\}\subset M^\circ$. Then there are no functions
+$q,p,z\in\mathcal O(X^\circ)$ with $\mathcal O(X^\circ)=K[x^{\pm1},q,p,z]$,
+$\Phi^*\omega=dp\wedge dx+dz\wedge dq$ and $y_0,\dots,y_3\in K[x,q,p,z]$. In particular
+\textup{(H)} fails for every $j\ge0$ and $R$.
+\end{proposition}
+\begin{proof}
+Suppose such $q,p,z$ exist and put $X=\operatorname{Spec}K[x,q,p,z]\supset X^\circ$ and
+$D=\{x=0\}\cong\mathbb A^3$. The map $\Phi\colon X\to\mathbb A^4$ pulls the constant
+nondegenerate form $\omega$ back to $dp\wedge dx+dz\wedge dq$, so its Jacobian determinant is a
+nonzero constant and $\Phi$ is \'etale. Let $\operatorname{ord}_D$ be the valuation of $D$; for a function $g$ regular along $D$ write
+$\bar g=g|_D$. Write $v_3=L_3c^N+e_3c^{N-1}+\dots$ and $v_2=L_2c^{N-1}+\dots$, let $\mu_0$ be the
+coefficient of $c^{N-1}$ in $m$, and put $\beta(y_2)=L_2y_2-\mu_0$.
+
+Since $\tau=x^{-n}$ we have $\operatorname{ord}_D(\tau)=-n$. As $\tau=f_y'(c)$ is a polynomial in $c$ and the
+$y_i$, which are regular on $X$, $\operatorname{ord}_D(c)<0$; so $s=1/c$ satisfies $\operatorname{ord}_D(s)>0$. Dividing $f_y(c)=0$
+by $c^{N-1}$ gives $L_3\,y_3c+e_3y_3+\beta(y_2)+s\,P=0$ with $P$ a polynomial in $s$ and the
+$y_i$. Hence $\operatorname{ord}_D(y_3c)\ge0$, $\bar y_3=0$ on $D$ and $(y_3c)|_D=-\beta(\bar y_2)/L_3$. As $\Phi$ is
+\'etale, $\Phi(D)\subset\{y_3=0\}$ has dimension $3$, so $\bar y_2$ is not constant.
+
+Next, $c^{2-N}\tau=c^{2-N}f_y'(c)=NL_3\,y_3c+(N-1)\beta(y_2)+(N-1)e_3y_3+s\,P_1$ with $P_1$
+polynomial in $s$ and the $y_i$, because $\deg v_0',\deg v_1'\le N-3$. Hence $c^{2-N}\tau$ lies in
+the local ring $\mathcal O_{X,D}$ and restricts to $-N\beta(\bar y_2)+(N-1)\beta(\bar y_2)
+=-\beta(\bar y_2)\ne0$ on $D$; it is a unit there. So $G=c^{N-2}/\tau\in\mathcal O_{X,D}$. On
+$X^\circ$, $\tau$ is a unit and $c$ is regular, so $G\in\mathcal O(X^\circ)$; as $X$ is normal
+and $X\setminus X^\circ=D$, $G\in\mathcal O(X)$. Now $\beta(\bar y_2)\cdot G|_D=-1$ in the
+polynomial ring $\mathcal O(D)$, so $\beta(\bar y_2)$ is constant, and so is $\bar y_2$; a
+contradiction. The last sentence of the proposition holds because in (H)
+$\mathcal O(X^\circ)=K[x^{\pm1},q,p,z]$ (\S\ref{sec:frame}).
+\end{proof}
+Conditions \eqref{eq:leg}, \eqref{eq:C2} and $\Lambda\ne0$ are not used. In the parameter $s=1/c$
+the branch at infinity of the closure of $\gamma$ in $\mathbb P^4$ has affine coordinates $s^N$ and
+$s^{N-\deg v_i}$ ($i=0,1,2$), up to units. If $\deg v_0,\deg v_1<\deg v_2<N$, it is immersed
+exactly when $\deg v_2=N-1$; under \eqref{eq:C1} its smallest exponent is $j+2\ge2$, so it is a
+cusp. Together with Theorem~\ref{thm:C}: let $\gamma$ satisfy \eqref{eq:leg}, \eqref{eq:C2},
+$\Lambda\ne0$ and $\deg v_0<\deg v_1<\deg v_2<\deg v_3=n+2$, and let $m$ be monic of degree $n+1$.
+If $\deg v_2\le n$, then after rescaling $y_2$ and $y_3$ condition \eqref{eq:C1} holds with
+$j=n-\deg v_2$ (the proof of Lemma~\ref{lem:type} does not use $n\ge3$, so $n\ge2j+3$ follows),
+and (H) holds by Theorem~\ref{thm:C}; if $\deg v_2=n+1$, Darboux coordinates of the kind of (H)
+do not exist. So in this class they exist if and only if the point at infinity is a cusp.
+
+
 \begin{corollary}\label{cor:family}
 For every $j\ge0$ and $n\ge2j+3$ there is an injective, non-surjective endomorphism of
 $A_2(\mathbb Q)$ of the form of Theorem~\ref{thm:A}; all four images of the generators have order
@@ -414,7 +472,8 @@ has order two.
 
 \begin{remark}
 Theorems \ref{thm:A} and \ref{thm:B} need only \textup{(H)}; by Lemma~\ref{lem:type} the
-existence theorem needs $n\ge2j+3$, in particular $n\ge3$. In the family of the corollary $R=0$,
+existence theorem needs $n\ge2j+3$, in particular $n\ge3$; by Proposition~\ref{prop:cusp} the
+case $\deg v_2=n+1$, which would correspond to $j=-1$, is excluded. In the family of the corollary $R=0$,
 because $u_0\equiv1$ modulo $s^{n-j-1}$ and $n-j-1\ge j+2$. For $j\ge2$ a general curve has
 $R\ne0$; this case is covered by the proof of Theorem~\ref{thm:C} but by none of the examples
 below (the example with $j=2$ in the table is a member of this family, so it has $R=0$). We do not claim that every endomorphism
@@ -446,7 +505,7 @@ In all these examples $R=0$. For $n=3$ the automorphism $\sigma$ of Theorem~\ref
 checked to fix the four operators. The example of \cite{Pe} has $n=4$, $j=0$ and degrees
 $(1,3,4,6)$, as the third line; its classical part agrees with \eqref{eq:Psi} for a curve
 $\gamma$ of degree $6$ (we checked this on the data published with \cite{Pe}), and the scalar
-term of \cite{Pe} has the constant $153/4=\kappa_{4,0}$.
+term of \cite[(12)]{Pe} has the constant $153/4=\kappa_{4,0}$.
 
 Two kinds of systems were found unsolvable in the range of degrees that was tried: those of
 monomial curves, which are not immersed at $c=0$, and that of the curve $1,\ c^3+c,\ c^4+c^2$ (seventh
